@@ -20,6 +20,7 @@ const year = new Date().getFullYear();
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
+        {Astro.url.pathname === '/' && <meta name="p:domain_verify" content="e31e0794f807e8d0882f37a7338da1b3" />}
         <title>{title}</title>
         <meta name="description" content={description} />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
