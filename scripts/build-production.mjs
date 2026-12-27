@@ -12,6 +12,11 @@ const astroPackage = JSON.parse(readFileSync(join(root, 'node_modules/astro/pack
 execFileSync(process.execPath, [join(root, 'node_modules/astro', astroPackage.bin.astro), 'build'], {cwd: root, env, stdio: 'inherit'});
 if (brand === 'company') {
     cpSync(join(root, 'company-assets/stillwater'), join(root, 'dist/stillwater'), {recursive: true});
+    cpSync(join(root, 'company-assets/links'), join(root, 'dist/links'), {recursive: true});
+    for (const path of ['links/index.html', 'links/dusk.png', 'stillwater/Anvil.png', 'stillwater/index.html', 'stillwater/Stillwater.zip']) {
+        const source = readFileSync(join(root, 'company-assets', path));
+        if (!source.length || !source.equals(readFileSync(join(root, 'dist', path)))) throw new Error('Missing or altered ' + path);
+    }
 }
 const report = verifyPublicationFiles(root, brand);
 // Import and execute the actual packaged server function with only mock upstreams.
