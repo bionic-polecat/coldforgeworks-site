@@ -5,13 +5,109 @@
 <meta property="og:image" content="https://coldforgeworks.com/stillwater/Stillwater.png">
 <meta property="og:url" content="https://coldforgeworks.com/stillwater/">
 <meta property="og:type" content="website">
-<style>*{box-sizing:border-box}body{background:#070e22;color:#fff8e9;margin:0;font:17px/1.55 system-ui}main{max-width:940px;margin:auto;padding:4vw 5%}header{color:#83ffdb;font-weight:700;letter-spacing:.21em;font-size:13px}h1{font-size:clamp(42px,7vw,80px);line-height:1;margin:.45em 0 .25em;letter-spacing:-.045em}p{color:#c4d5ed}video{width:100%;height:auto;border-radius:15px;display:block;margin:24px 0}a{color:#83ffdb;text-underline-offset:4px}a[download]{display:inline-block;background:#83ffdb;color:#081227;border-radius:11px;padding:15px 22px;font-weight:bold;text-decoration:none}section{border-top:1px solid #334056;margin:36px 0;padding-top:12px}small{display:block;margin:15px 0;color:#b8c9df}h2{font-size:23px}@media(prefers-reduced-motion:reduce){video{animation:none}}</style>
-<main><header><a href="/">COLD FORGE WORKS</a></header><h1>Stillwater</h1><p>A free animated Starting Soon screen for OBS. A lantern on the lake, a lookout in the pines and a sky that never sits still.</p>
-<video controls muted playsinline loop preload="metadata" poster="/stillwater/Stillwater.png" width="1920" height="1080" src="/stillwater/Stillwater.mp4" aria-label="Stillwater loop with an aurora and a fire lookout"></video>
-<a href="/stillwater/Stillwater.zip" download>Download the free ZIP ↓</a>
-<small>12 seconds • 1920 × 1080 • 30 fps • Silent MP4 and setup guide</small>
-<h2>Make it loop</h2><p>Extract the ZIP. In OBS, add a Media Source and browse to Stillwater.mp4. Enable Loop, then right-click the source and choose Transform → Fit to Screen.</p>
-<p>Use it on your own streams, VODs and clips, including monetized channels. Add a logo if you like. Please share this page instead of redistributing the files.</p>
-<section><h2>Need BRB and ending screens too?</h2><p>Our paid Signal Peak collection features a different forest lookout, four animated screens, a clean background and an offline editor. Stillwater works on its own.</p>
-<a href="https://www.etsy.com/listing/4648192077" rel="noreferrer">See Signal Peak on Etsy ↗</a></section>
-<small>Independent AI-assisted artwork and animation by Cold Forge Works. No affiliation with OBS or Twitch.</small></main></html>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#85ffdc;--ink:#080f20;--rule:#293952;--dim:#bdcde5}
+body{margin:0;background:radial-gradient(ellipse at 68% 0,#102c40,transparent 620px),var(--ink);color:#fff9ed;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1152px,92%);margin:auto}
+a{color:var(--mint);text-underline-offset:4px}
+a:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid #ffcb80;outline-offset:4px}
+header,.brand,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:19px 0;border-bottom:1px solid var(--rule);font-weight:650}
+.brand{text-decoration:none;color:inherit;letter-spacing:.13em;font-size:13px;gap:9px}
+.brand img{width:36px;height:36px;border-radius:10px}
+.hero{display:grid;grid-template-columns:1fr 1.38fr;align-items:center;gap:4%;padding:clamp(30px,4.2vw,64px) 0}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(46px,6vw,77px);line-height:1.05;letter-spacing:-.055em;margin:10px 0 15px}
+h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.035em;line-height:1.16}
+h3{font-size:18px;line-height:1.3;letter-spacing:-.02em}
+p,small{color:var(--dim)}
+.kicker{font:700 12px/1.6 ui-monospace,monospace;letter-spacing:.13em;color:var(--mint);text-transform:uppercase}
+.hero p{font-size:18px;max-width:38ch}
+.actions{justify-content:flex-start;flex-wrap:wrap;margin:23px 0 10px;font-weight:700}
+.primary{background:var(--mint);color:#08152a;padding:13px 19px;border-radius:9px;text-decoration:none}
+.primary:hover{background:#bcffea}
+video,article img{width:100%;height:auto;aspect-ratio:16/9;background:#0a172c;display:block;object-fit:cover}
+.hero video{border-radius:14px;border:1px solid #435970;box-shadow:0 16px 44px #02091866}
+details{margin-top:13px;color:var(--dim);font-size:15px}
+summary{cursor:pointer;color:#fff9ed;font-weight:600;padding:5px 0}
+details p,details ol{margin:9px 0;font-size:15px!important}
+ol{padding-left:20px}
+section{border-top:1px solid var(--rule);padding:30px 0;scroll-margin-top:12px}
+section>p{margin-top:9px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 18px;margin:23px 0}
+article{display:flex;flex-direction:column;background:#101c33;border:1px solid var(--rule);border-radius:14px;overflow:hidden;scroll-margin-top:20px}
+article:target{border-color:var(--mint)}
+.icon-art{overflow:hidden;aspect-ratio:16/9}.icon-art img{transform:scale(1.24)}
+article .row{padding:17px 16px 0}
+strong{color:#ffcf89}
+article p{font-size:15px;padding:9px 16px 15px;flex:1}
+article a{display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:10px 16px;border-top:1px solid var(--rule);font-weight:650;text-decoration:none}
+article a:hover{background:#153046}
+article a::after{content:"↗";font-size:19px}
+footer{border-top:1px solid var(--rule);padding:22px 0 36px;color:var(--dim);font-size:14px}
+@media(max-width:960px){.grid{grid-template-columns:1fr 1fr}.hero{grid-template-columns:1fr 1.09fr}.hero p{font-size:16px}}
+@media(max-width:740px){main{width:90%}.hero{display:flex;flex-direction:column;align-items:stretch;gap:22px}.brand{font-size:11px;letter-spacing:.08em}.brand img{width:29px;height:29px}header{font-size:14px;padding:14px 0}.hero h1{font-size:48px}.actions{margin-top:16px;font-size:15px}section{padding-top:22px}}
+@media(max-width:600px){.grid{grid-template-columns:1fr;gap:18px}.row{gap:8px}.actions{gap:12px}.primary{padding:13px 14px}}
+</style>
+<main>
+<header><a class="brand" href="/"><img src="/stillwater/Anvil.png" alt="">COLD FORGE WORKS</a><a href="https://www.etsy.com/shop/ColdForgeWorks">Etsy shop ↗</a></header>
+<div class="hero">
+<div>
+<div class="kicker">Free animated OBS screen</div>
+<h1>Stillwater</h1>
+<p>Give viewers a lakeside lookout while they wait. This Starting Soon screen loops silently under your own music.</p>
+<div class="actions"><a class="primary" href="/stillwater/Stillwater.zip" download>Download free ZIP ↓</a><a href="#shop">Browse the shop</a></div>
+<small>1080p · 30 fps · 12-second MP4 + setup guide</small>
+<details><summary>How to set it up in OBS</summary>
+<ol><li>Extract the ZIP on your computer.</li><li>In OBS, add a Media Source and choose Stillwater.mp4.</li><li>Enable Loop, then right-click the source and choose Transform → Fit to Screen.</li></ol>
+<a href="https://youtu.be/blu1Ksd0DCY">Watch the setup tutorial ↗</a></details>
+<details><summary>Can I use it on a monetized stream?</summary><p>Yes. Use Stillwater on your own streams, VODs and clips, including monetized channels. Add your logo if you like. Please share this page instead of redistributing the files.</p></details>
+</div>
+<video controls muted playsinline loop preload="none" poster="/stillwater/Stillwater.png" width="1920" height="1080" src="/stillwater/Stillwater.mp4" aria-label="Stillwater, a silent lake and aurora loop"></video>
+</div>
+<section id="shop" aria-labelledby="shop-title">
+<h2 id="shop-title">Build out your stream</h2>
+<p>Preview the designs here. Choose a digital download on Etsy. Prices in USD.</p>
+<div class="grid">
+<article id="screens">
+<video controls muted loop playsinline preload="none" poster="/stillwater/Screens-preview.jpg" src="/stillwater/Screens-preview.mp4" aria-label="Signal Peak screens silent preview"></video>
+<div class="row"><h3>Signal Peak screens</h3><strong>$7.50</strong></div>
+<p>A mountain lookout for Starting Soon, BRB, Ending and Offline. Includes a clean loop and an offline title editor.</p>
+<a href="https://www.etsy.com/listing/4648192077">See all four screens on Etsy</a>
+</article>
+<article id="icons">
+<div class="icon-art"><img loading="lazy" src="/stillwater/Icons.png" alt="15 Stream Deck keys with mint, amber and ice blue rows"></div>
+<div class="row"><h3>Stream Deck icons</h3><strong>$6.95</strong></div>
+<p>30 controls in mint, amber and icy blue. Get 90 PNGs and a 15-key layout guide.</p>
+<a href="https://www.etsy.com/listing/4649028799">See the icon pack on Etsy</a>
+</article>
+<article id="nightline">
+<video controls muted loop playsinline preload="none" poster="/stillwater/Nightline-preview.jpg" src="/stillwater/Nightline-preview.mp4" aria-label="Nightline screens silent preview"></video>
+<div class="row"><h3>Nightline screens</h3><strong>$7.50</strong></div>
+<p>A neon train rolls across the bay. Four animated scenes with a custom name and optional countdown.</p>
+<a href="https://www.etsy.com/listing/4648176311">See Nightline on Etsy</a>
+</article>
+<article id="timer">
+<video controls muted loop playsinline preload="none" poster="/stillwater/Timer-preview.jpg" src="/stillwater/Timer-preview.mp4" aria-label="Signal Peak timer silent preview"></video>
+<div class="row"><h3>Signal Peak timer</h3><strong>$3.75</strong></div>
+<p>Add a transparent countdown over your own scene. Set it from 00:01 to 99:59 and choose what happens at zero.</p>
+<a href="https://www.etsy.com/listing/4648192295">See the countdown on Etsy</a>
+</article>
+<article id="frames">
+<video controls muted loop playsinline preload="none" poster="/stillwater/Frames-preview.jpg" src="/stillwater/Frames-preview.mp4" aria-label="Signal Peak frames silent preview"></video>
+<div class="row"><h3>Signal Peak frames</h3><strong>$2.95</strong></div>
+<p>Frame your camera in 16:9, 4:3 or square. Choose from four colors and use a static PNG or animated browser source.</p>
+<a href="https://www.etsy.com/listing/4648184256">See webcam frames on Etsy</a>
+</article>
+<article id="bundle">
+<video controls muted loop playsinline preload="none" poster="/stillwater/Bundle-preview.jpg" src="/stillwater/Bundle-preview.mp4" aria-label="Signal Peak bundle silent preview"></video>
+<div class="row"><h3>Signal Peak bundle</h3><strong>$10.95</strong></div>
+<p>Get the Signal Peak screens, timer and webcam frames together. Save $3.25 compared with buying those three separately.</p>
+<a href="https://www.etsy.com/listing/4648192321">See the bundle on Etsy</a>
+</article>
+</div>
+<small>Stillwater is a standalone free download. The paid packs use their own artwork. Preview videos are silent.</small>
+</section>
+<footer>Independent AI-assisted artwork and animation by Cold Forge Works. No affiliation with OBS, Twitch or Elgato.</footer>
+</main></html>
