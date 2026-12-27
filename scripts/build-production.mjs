@@ -11,6 +11,7 @@ const env = { ...process.env, PUBLIC_SITE_BRAND: brand, PUBLIC_BACKDOOR_SITE_LIV
 const astroPackage = JSON.parse(readFileSync(join(root, 'node_modules/astro/package.json'), 'utf8'));
 execFileSync(process.execPath, [join(root, 'node_modules/astro', astroPackage.bin.astro), 'build'], {cwd: root, env, stdio: 'inherit'});
 if (brand === 'company') {
+    cpSync(join(root, 'company-assets/studio-media'), join(root, 'dist/studio-media'), {recursive: true});
     cpSync(join(root, 'company-assets/stillwater'), join(root, 'dist/stillwater'), {recursive: true});
     cpSync(join(root, 'company-assets/links'), join(root, 'dist/links'), {recursive: true});
     for (const path of ['links/index.html', 'links/dusk.png', 'stillwater/Anvil.png', 'stillwater/index.html', 'stillwater/Stillwater.zip']) {

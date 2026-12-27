@@ -1,0 +1,9 @@
+---
+import CompanyHome from '../components/CompanyHome.astro';
+import pages from '../data/studio.json';
+import { BACKDOOR_MAP_PUBLICATION } from '../data/backdoor-map';
+export function getStaticPaths() {
+    return BACKDOOR_MAP_PUBLICATION.standalone ? [] : Object.keys(pages).filter(Boolean).map(slug => ({params:{slug}}));
+}
+---
+<CompanyHome slug={Astro.params.slug}/>
