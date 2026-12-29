@@ -31,6 +31,7 @@ const canonicalUrl = 'https://coldforgeworks.com/' + (slug ? slug + '/' : '');
 {!slug && <WebsiteAnalytics/>}
 {!slug && <StructuredData data={homepageGraph('company')}/>}
 <style is:inline set:html={css}></style>
+<script is:inline defer src="/social-click.js"></script>
 </head>
 <body style={color} set:html={html}></body>
 </html>
