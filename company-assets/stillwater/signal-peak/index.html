@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relaxing BRB screen for Twitch &amp; OBS | Signal Peak</title>
+<meta name="description" content="Try your channel name on an animated BRB screen with a mint aurora and a fire lookout. Preview four matching OBS scenes in your browser.">
+<meta property="og:image" content="https://coldforgeworks.com/stillwater/signal-peak/brb.jpg">
+<link rel="canonical" href="https://coldforgeworks.com/stillwater/signal-peak/">
+<style>
+/* Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ */
+@font-face{font-family:Line;src:url(Barlow.ttf)}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#74ffe0;--paper:#fffaec;--dim:#b2c4d6;--line:#2b4056}
+body{margin:0;background:radial-gradient(ellipse at 26% -15%,#143c43,transparent 53%),#08111f;min-height:100vh;color:var(--paper);font:16px/1.48 system-ui,sans-serif}
+main{width:min(1200px,92%);margin:auto;padding:22px 0 30px}
+header,footer,.line,.toolbar,.colors,.swatch,.brand,.buy{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header,footer{font-size:14px;color:var(--dim)}
+header{padding-bottom:20px;border-bottom:1px solid var(--line)}
+a{color:var(--mint);text-underline-offset:4px}
+.brand{font:20px Line,system-ui;letter-spacing:1.7px;color:var(--paper);text-decoration:none;gap:10px}
+h1{font:clamp(58px,6.8vw,92px)/1 Line,system-ui;flex:none;margin:0;letter-spacing:-.015em}
+.intro{display:flex;align-items:baseline;gap:28px;margin:26px 0}
+.intro p{color:#d1e6eb;font-size:clamp(16px,1.6vw,20px);margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.94fr) minmax(314px,1fr);gap:clamp(24px,3.5vw,54px)}
+.stage{position:relative;aspect-ratio:16/9;overflow:hidden;background:#102140;border-radius:14px;box-shadow:0 0 0 1px #47576a}
+canvas,video{width:100%;position:absolute;inset:0;display:block}
+button,input{color:inherit;background:#111f32;font:inherit;border-radius:9px;border:1px solid #394e62;padding:11px 12px;min-height:46px}
+button{cursor:pointer;font-weight:600}
+button:hover{border-color:var(--paper)}
+button[aria-pressed=true]{background:#173d42;color:var(--mint);border-color:var(--mint)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ffd383;outline-offset:3px}
+.scenes{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:8px;margin:16px 0 10px}
+.toolbar,small,footer{color:var(--dim);font-size:14px}
+.toolbar button{min-height:40px;padding:6px 0;background:none;border:none;text-decoration:underline;text-underline-offset:4px;color:var(--paper)}
+input{width:100%;font-size:18px;background:#070f1b;margin:9px 0 4px}
+.line{font-weight:650}
+.line span{color:var(--dim);font-weight:400;font-size:14px}
+.colors{margin:12px 0 22px;justify-content:flex-start;gap:10px}
+.swatch{min-width:51px;justify-content:center;padding:8px;background:transparent}
+.swatch i{display:block;width:25px;height:25px;border-radius:50%;background:var(--shade);color:#071324;font:900 17px/25px system-ui}
+.swatch[aria-pressed=true] i:before{content:'✓'}
+h2{font-size:22px;letter-spacing:-.03em;margin:0}
+.offer{padding-top:18px;border-top:1px solid var(--line)}
+.offer p{color:#cbdbe7;margin:9px 0 16px}
+.buy{background:var(--mint);color:#081724;text-decoration:none;font-weight:750;border-radius:10px;padding:15px 18px;font-size:17px}
+.buy:hover{background:#bcfff1}
+.buy span{font-size:22px;line-height:1}
+.opt{margin:20px 0 0}
+footer{border-top:1px solid var(--line);margin-top:29px;padding:17px 0;flex-wrap:wrap}
+@media(max-width:830px){main{width:min(92%,680px);padding:15px 0}.intro{display:block;margin:17px 0}.intro p{margin-top:6px}.grid{grid-template-columns:1fr;gap:11px}.toolbar{font-size:13px}.scenes{margin:12px 0 3px;gap:5px}.scenes button{font-size:14px;padding:8px 3px}.brand{font-size:16px;letter-spacing:.7px;gap:6px}.brand svg{width:30px}header{font-size:13px;padding-bottom:13px}.opt{margin-top:12px}.colors{margin:8px 0 14px}.offer p{font-size:15px}.intro h1{font-size:46px}}
+@media(max-width:420px){.scenes{grid-template-columns:1.45fr .72fr 1fr 1fr}.scenes button{font-size:13px}.toolbar{font-size:12px}.brand{font-size:15px}header{gap:5px}small{font-size:13px}}
+@media(max-width:370px){.scenes{grid-template-columns:1fr 1fr}.buy{font-size:15px;padding:13px 10px}.brand{font-size:14px}.intro h1{font-size:42px}}
+@media(max-width:830px){.offer{display:flex;flex-direction:column;padding-top:12px}.buy{order:-1;margin-bottom:16px}.offer p{margin:4px 0 8px}.offer h2{font-size:18px}.colors{margin-bottom:10px}.intro{margin:12px 0}.intro p{margin-top:4px}.opt{margin-top:8px}}
+</style>
+<main>
+<noscript>Turn on JavaScript to personalize the preview. You can still browse the four finished screens on Etsy.</noscript>
+<header><a class="brand" href="/"><svg width="43" height="26" viewBox="0 0 43 26" aria-hidden="true"><path d="M1 24 14 6 22 16 30 3 42 24H35L30 15 22 26 14 16 8 24Z" fill="#74ffe0"/></svg>COLD FORGE WORKS</a><a href="/stillwater/">Free OBS screen ↗</a></header>
+<div class="intro"><h1>SIGNAL PEAK</h1><p>Try a BRB screen with your channel name.</p></div>
+<div class="grid">
+<section aria-label="Animated stream preview">
+<div class="stage">
+<video playsinline muted loop preload="metadata" poster="lookout.jpg" src="lookout.mp4" aria-hidden="true"></video>
+<canvas width="1920" height="1080" role="img" aria-label="A glowing lookout under the northern lights"></canvas>
+</div>
+<div class="scenes" role="group" aria-label="Scene">
+<button aria-pressed="false">Starting Soon</button><button aria-pressed="true" aria-label="Be Right Back">BRB</button><button aria-pressed="false">Ending</button><button aria-pressed="false">Offline</button>
+</div>
+<div class="toolbar"><span>Silent 12-second loop · Preview quality</span><button id="motion">Play animation</button></div>
+</section>
+<section aria-label="Customize and shop">
+<label for="channel" class="line">Channel name <span>Optional</span></label>
+<input id="channel" placeholder="Your name here" maxlength="32" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+<small>Your name stays on this device.</small>
+<div class="line opt">Accent <span id="choice">Electric mint</span></div>
+<div role="group" aria-label="Accent color" class="colors">
+<button class="swatch" aria-pressed="true" aria-label="Electric mint" title="Electric mint" value="#74ffe0" style="--shade:#74ffe0"><i></i></button><button class="swatch" aria-pressed="false" aria-label="Coral" title="Coral" value="#ff867a" style="--shade:#ff867a"><i></i></button><button class="swatch" aria-pressed="false" aria-label="Lavender" title="Lavender" value="#d3b3ff" style="--shade:#d3b3ff"><i></i></button><button class="swatch" aria-pressed="false" aria-label="Honey" title="Honey" value="#ffdc88" style="--shade:#ffdc88"><i></i></button>
+</div>
+<div class="offer">
+<h2>What’s included</h2>
+<p>Four ready-to-loop 1080p MP4s, a clean background and an offline editor for your name, colors and countdown.</p>
+<a class="buy" href="https://www.etsy.com/listing/4648192077">Get 4 screens on Etsy · $7.50 <span aria-hidden="true">↗</span></a>
+<p><small>Personalize after download. The preview watermark won’t appear on your stream.</small></p>
+</div>
+</section></div>
+<footer><span>Independent, AI-assisted artwork by Cold Forge Works. No affiliation with Twitch or OBS.</span><a href="https://coldforgeworks.com/website-privacy/">Privacy</a></footer>
+</main>
+<script defer src="/social-click.js"></script>
+<script>
+function paint(g,a,s,c,t){
+
+ g.clearRect(0,0,1920,1080)
+
+ function line(x,y,size,text,color,max){g.font=size+'px Line';g.fillStyle=color;g.textBaseline='alphabetic';g.fillText(text,x,y+g.measureText('H').actualBoundingBoxAscent,max)}
+
+ line(124,235,46,Array.from(a.toUpperCase()).join(' '),c,830)
+
+ line(122,300,205,['STARTING','BE RIGHT','STREAM','STREAM'][s],'#fff6de',905)
+
+ line(122,491,205,['SOON','BACK','ENDING','OFFLINE'][s],c,905)
+
+ if(t>0){g.fillStyle='#090c27';g.fillRect(124,752,246,96);g.fillStyle=c;g.fillRect(124,752,8,96)
+
+ line(164,775,70,String(Math.floor(t/60)).padStart(2,'0')+' : '+String(t%60).padStart(2,'0'),'#fff6de',174)}
+
+}
+
+
+const $=s=>document.querySelector(s), ctx=$('canvas').getContext('2d'), channel=$('#channel'), v=$('video'), motion=$('#motion')
+const scenes=[...document.querySelectorAll('.scenes button')], swatches=[...document.querySelectorAll('.swatch')]
+function update(){
+ const scene=scenes.findIndex(b=>b.getAttribute('aria-pressed')==='true')
+ const color=swatches.find(b=>b.getAttribute('aria-pressed')==='true')
+ const name=channel.value.trim()||(channel.dataset.changed?'':'NORTHSTAR')
+ paint(ctx,name,scene,color.value,0)
+ $('#choice').textContent=color.title
+ $('canvas').setAttribute('aria-label',[name,scenes[scene].getAttribute('aria-label')||scenes[scene].textContent,color.title,'on a forest lookout under the aurora'].join(' '))
+}
+for(const buttons of [scenes,swatches])for(const b of buttons)b.onclick=()=>{for(const other of buttons)other.setAttribute('aria-pressed',String(other===b));update()}
+channel.value='Northstar'
+channel.onfocus=()=>{if(!channel.dataset.changed)channel.select()}
+channel.oninput=()=>{channel.dataset.changed='yes';update()}
+document.fonts.load('46px Line').then(update,update)
+motion.onclick=()=>v.paused?v.play().catch(unavailable):v.pause()
+v.onplaying=()=>motion.textContent='Pause animation'
+v.onpause=()=>motion.textContent='Play animation'
+function unavailable(){motion.textContent='Still preview';motion.disabled=true}
+v.onerror=unavailable
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{})
+</script>
+</html>

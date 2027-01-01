@@ -6,7 +6,7 @@ export function searchUrls(brand) {
     const root = new URL('/', publication.urls.overview).href;
     // Both overview routes describe the same product; its canonical home is
     // backdoormap.com. Do not submit the company's duplicate product overview.
-    return [...new Set([root, ...(publication.standalone ? [publication.urls.overview] : ['stillwater','gaming','freight-entrances','guides','studio','about'].map(page => new URL('/'+page+'/',root).href)), publication.urls.communityStandards])];
+    return [...new Set([root, ...(publication.standalone ? [publication.urls.overview] : ['stillwater','stillwater/signal-peak','gaming','freight-entrances','guides','studio','about'].map(page => new URL('/'+page+'/',root).href)), publication.urls.communityStandards])];
 }
 
 export function sitemapXml(brand) {

@@ -1,8 +1,8 @@
 (() => {
   if (location.origin !== 'https://coldforgeworks.com' || location.search || location.hash ||
       ['1','yes'].includes(navigator.doNotTrack) || navigator.globalPrivacyControl) return;
-  const pages = ['home','links','stillwater','gaming','studio','freight-entrances','guides','about'];
-  const page = location.pathname.replace(/^\//,'').replace(/\/$/,'') || 'home';
+  const pages = ['home','links','stillwater','signal-peak','gaming','studio','freight-entrances','guides','about'];
+  const page = location.pathname === '/stillwater/signal-peak/' ? 'signal-peak' : location.pathname.replace(/^\//,'').replace(/\/$/,'') || 'home';
   if (!pages.includes(page)) return;
   const sources = ['facebook','instagram','tiktok','pinterest','youtube','reddit','x'];
   let source = 'other';

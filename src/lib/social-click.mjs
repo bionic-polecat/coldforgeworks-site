@@ -1,4 +1,4 @@
-const valid = /^(home|links|stillwater|gaming|studio|freight-entrances|guides|about)\/(facebook|instagram|tiktok|pinterest|youtube|reddit|x|internal|other)\/(zip|etsy|revive|map|ios|android)$/;
+const valid = /^(home|links|stillwater|signal-peak|gaming|studio|freight-entrances|guides|about)\/(facebook|instagram|tiktok|pinterest|youtube|reddit|x|internal|other)\/(zip|etsy|revive|map|ios|android)$/;
 export async function countClick(request, store, day = new Date().toISOString().slice(0,10)) {
   const url = new URL(request.url);
   const path = url.pathname.slice('/api/social-click/'.length);
